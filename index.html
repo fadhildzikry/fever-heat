@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fever & Heat Illness — ER Reference</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700&display=swap');
+:root{--bg:#0d0f14;--surface:#141720;--surface2:#1c2030;--border:#272c3d;--text:#e2e6f0;--muted:#7a8099;--red:#f05060;--orange:#f0903a;--yellow:#e8c84a;--green:#4ac99a;--blue:#4a9ef0;--cyan:#4ad4f0;--purple:#a07af0;--pink:#f07ab0;--hbg:#0e0b08;--hsurface:#181210;--hsurface2:#221a14;--hborder:#2e2218;--hred:#ff5722;--hwarm:#ff9800;--hmild:#ffc107;--hcool:#29b6f6;--hgreen:#4caf50;--hdanger:#ef5350;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'IBM Plex Sans',sans-serif;font-size:14px;min-height:100vh;}
+.module{display:none;}.module.active{display:block;}
+.module-bar{position:sticky;top:0;z-index:200;display:flex;}
+.module-btn{flex:1;padding:13px 8px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;border:none;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;letter-spacing:.03em;transition:all .15s;}
+.module-btn .mi{font-size:15px;}
+.module-btn.fb{background:var(--surface);color:var(--muted);border-bottom:3px solid transparent;}
+.module-btn.fb.active{background:var(--surface);color:var(--orange);border-bottom-color:var(--orange);}
+.module-btn.hb{background:var(--hsurface);color:var(--muted);border-bottom:3px solid transparent;}
+.module-btn.hb.active{background:var(--hsurface);color:var(--hred);border-bottom-color:var(--hred);}
+.mdiv{width:1px;background:var(--border);flex-shrink:0;}
+/* FEVER */
+.fhdr{background:var(--surface);border-bottom:1px solid var(--border);padding:11px 16px 0;position:sticky;top:42px;z-index:150;}
+.fhdr-top{display:flex;align-items:center;gap:10px;padding-bottom:9px;}
+.ficon{width:29px;height:29px;border-radius:7px;background:linear-gradient(135deg,var(--red),var(--orange));display:flex;align-items:center;justify-content:center;font-size:14px;}
+.ftitle{font-size:14px;font-weight:600;}.fsub{font-size:10px;color:var(--muted);font-family:'IBM Plex Mono',monospace;margin-top:1px;}
+.ftabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;}.ftabs::-webkit-scrollbar{display:none;}
+.ftab{flex-shrink:0;padding:6px 11px;border-radius:6px 6px 0 0;font-size:11px;font-weight:500;cursor:pointer;border:1px solid transparent;border-bottom:none;color:var(--muted);background:transparent;transition:all .15s;}
+.ftab.active{background:var(--bg);color:var(--text);border-color:var(--border);}
+.ftab:hover:not(.active){color:var(--text);}
+.fcontent{padding:12px 15px;max-width:720px;margin:0 auto;padding-bottom:30px;}
+.fpanel{display:none;}.fpanel.active{display:block;}
+.fsec{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:15px 0 7px;}
+.fsec:first-child{margin-top:0;}
+.fcard{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;overflow:hidden;}
+.fchdr{display:flex;align-items:center;gap:9px;padding:10px 13px;cursor:pointer;user-select:none;}
+.fchdr:hover{background:rgba(255,255,255,.02);}
+.fdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.fcname{font-weight:500;font-size:12.5px;flex:1;}
+.fbadge{font-size:9px;font-weight:600;padding:2px 6px;border-radius:4px;letter-spacing:.04em;flex-shrink:0;}
+.fchev{color:var(--muted);font-size:9px;transition:transform .2s;}
+.fcard.open .fchev{transform:rotate(90deg);}
+.fcbody{display:none;padding:0 13px 11px;}
+.fcard.open .fcbody{display:block;}
+.c-red{background:rgba(240,80,96,.15);color:var(--red);}
+.c-orange{background:rgba(240,144,58,.15);color:var(--orange);}
+.c-yellow{background:rgba(232,200,74,.15);color:var(--yellow);}
+.c-green{background:rgba(74,201,154,.15);color:var(--green);}
+.c-blue{background:rgba(74,158,240,.15);color:var(--blue);}
+.c-cyan{background:rgba(74,212,240,.15);color:var(--cyan);}
+.c-purple{background:rgba(160,122,240,.15);color:var(--purple);}
+.c-pink{background:rgba(240,122,176,.15);color:var(--pink);}
+.dot-red{background:var(--red);}.dot-orange{background:var(--orange);}.dot-yellow{background:var(--yellow);}.dot-green{background:var(--green);}.dot-blue{background:var(--blue);}.dot-cyan{background:var(--cyan);}.dot-purple{background:var(--purple);}.dot-pink{background:var(--pink);}
+.flbl{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:9px 0 4px;}.flbl:first-child{margin-top:2px;}
+.ftags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px;}
+.ftag{font-size:11px;padding:2px 7px;border-radius:4px;background:var(--surface2);color:var(--text);border:1px solid var(--border);}
+.ftag.hi{background:rgba(240,80,96,.1);color:var(--red);border-color:rgba(240,80,96,.2);}
+.ftag.warn{background:rgba(232,200,74,.1);color:var(--yellow);border-color:rgba(232,200,74,.2);}
+ul.fl{list-style:none;padding:0;}
+ul.fl li{padding:2.5px 0 2.5px 13px;position:relative;font-size:12px;line-height:1.5;}
+ul.fl li::before{content:'–';position:absolute;left:0;color:var(--muted);}
+ul.fl li b{color:var(--orange);font-weight:600;}
+ul.fl li .hi{color:var(--red);}ul.fl li .ok{color:var(--green);}ul.fl li .nt{color:var(--cyan);}
+.drow{display:flex;align-items:baseline;gap:8px;padding:4px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.drow:last-child{border-bottom:none;}
+.dname{font-weight:600;color:var(--blue);min-width:125px;flex-shrink:0;}
+.ddose{color:var(--text);flex:1;}.dnote{color:var(--muted);font-size:10.5px;}
+.fa{border-radius:8px;padding:9px 11px;margin-bottom:8px;border-left:3px solid;font-size:12px;line-height:1.6;}
+.fa-red{background:rgba(240,80,96,.08);border-color:var(--red);}
+.fa-orange{background:rgba(240,144,58,.08);border-color:var(--orange);}
+.fa-yellow{background:rgba(232,200,74,.08);border-color:var(--yellow);}
+.fa-cyan{background:rgba(74,212,240,.08);border-color:var(--cyan);}
+.fa-green{background:rgba(74,201,154,.08);border-color:var(--green);}
+.fa .fat{font-weight:600;font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
+.fa-red .fat{color:var(--red);}.fa-orange .fat{color:var(--orange);}.fa-yellow .fat{color:var(--yellow);}.fa-cyan .fat{color:var(--cyan);}.fa-green .fat{color:var(--green);}
+.ftbl{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:4px;}
+.ftbl th{text-align:left;padding:5px 7px;background:var(--surface2);color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--border);}
+.ftbl td{padding:5px 7px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.5;}
+.ftbl tr:last-child td{border-bottom:none;}
+.ftbl td:first-child{color:var(--orange);font-weight:600;white-space:nowrap;}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;}
+.fmini{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:9px 11px;}
+.fmini-t{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.fmini ul.fl li{font-size:11.5px;}
+.ftl{padding-left:12px;border-left:2px solid var(--border);margin:6px 0;}
+.ftli{padding:5px 0 5px 13px;position:relative;font-size:12px;}
+.ftli::before{content:'';position:absolute;left:-6px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--surface);border:2px solid var(--border);}
+.ftlt{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--cyan);font-weight:600;}
+.ftlx{color:var(--text);margin-top:1px;}
+.fpr{display:flex;flex-wrap:wrap;gap:5px;}
+.fp{font-size:10.5px;padding:3px 8px;border-radius:20px;font-family:'IBM Plex Mono',monospace;}
+/* HEAT */
+#module-heat{background:var(--hbg);font-family:'IBM Plex Mono',monospace;font-size:13px;}
+.hhdr{background:linear-gradient(135deg,#1e0c00 0%,var(--hbg) 65%);border-bottom:1px solid var(--hborder);padding:11px 16px 0;position:sticky;top:42px;z-index:150;}
+.hhdr-top{display:flex;align-items:center;gap:10px;padding-bottom:9px;}
+.hico{font-size:22px;flex-shrink:0;}
+.htitle{font-family:'Fraunces',serif;font-size:17px;font-weight:700;color:var(--hred);letter-spacing:-.3px;line-height:1.1;}
+.hsub{font-size:10px;color:var(--muted);margin-top:2px;font-style:italic;}
+.htabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}.htabs::-webkit-scrollbar{display:none;}
+.htab{padding:6px 11px;border-radius:5px;border:1px solid var(--hborder);background:transparent;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:10.5px;cursor:pointer;white-space:nowrap;transition:all .15s;}
+.htab.active{background:var(--hred);border-color:var(--hred);color:#fff;font-weight:500;}
+.htab:hover:not(.active){border-color:var(--hred);color:var(--text);}
+.hcontent{padding:13px 15px;max-width:720px;margin:0 auto;padding-bottom:30px;}
+.hpanel{display:none;}.hpanel.active{display:block;}
+.hsec{font-family:'Fraunces',serif;font-size:13px;font-weight:700;color:var(--text);margin:13px 0 7px;padding-bottom:4px;border-bottom:1px solid var(--hborder);}
+.hsec:first-child{margin-top:0;}
+.hlbl{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--hred);margin:10px 0 5px;font-weight:500;}.hlbl:first-child{margin-top:2px;}
+.hcard{background:var(--hsurface);border:1px solid var(--hborder);border-radius:10px;margin-bottom:10px;overflow:hidden;}
+.hchdr{padding:10px 13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;}
+.hchdr:hover{background:rgba(255,255,255,.02);}
+.hctr{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.hct{font-family:'Fraunces',serif;font-size:14px;font-weight:700;}
+.hcbody{padding:0 13px 13px;display:none;}
+.hcard.open .hcbody{display:block;}
+.hchev{color:var(--muted);font-size:13px;transition:transform .2s;flex-shrink:0;}
+.hcard.open .hchev{transform:rotate(180deg);}
+.hbadge{font-size:9px;padding:2px 6px;border-radius:4px;text-transform:uppercase;letter-spacing:.5px;font-weight:500;}
+.hb-mild{background:rgba(255,193,7,.15);color:var(--hmild);border:1px solid rgba(255,193,7,.3);}
+.hb-mod{background:rgba(255,152,0,.15);color:var(--hwarm);border:1px solid rgba(255,152,0,.3);}
+.hb-sev{background:rgba(255,87,34,.15);color:var(--hred);border:1px solid rgba(255,87,34,.3);}
+.hb-crit{background:rgba(239,83,80,.15);color:#ef5350;border:1px solid rgba(239,83,80,.3);}
+.hb-life{background:rgba(183,28,28,.2);color:#ff6b6b;border:1px solid rgba(183,28,28,.4);}
+.hb-info{background:rgba(41,182,246,.12);color:var(--hcool);border:1px solid rgba(41,182,246,.25);}
+.hb-green{background:rgba(76,175,80,.12);color:var(--hgreen);border:1px solid rgba(76,175,80,.25);}
+.ha{border-radius:8px;padding:9px 11px;margin:7px 0;font-size:11.5px;line-height:1.5;}
+.ha strong{font-weight:600;}
+.ha-red{background:rgba(239,83,80,.1);border:1px solid rgba(239,83,80,.3);border-left:3px solid #ef5350;}
+.ha-orange{background:rgba(255,152,0,.08);border:1px solid rgba(255,152,0,.3);border-left:3px solid var(--hwarm);}
+.ha-blue{background:rgba(41,182,246,.08);border:1px solid rgba(41,182,246,.25);border-left:3px solid var(--hcool);}
+.ha-green{background:rgba(76,175,80,.08);border:1px solid rgba(76,175,80,.25);border-left:3px solid var(--hgreen);}
+.hpl{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+.hp{font-size:11px;padding:3px 8px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid var(--hborder);color:var(--text);}
+.hp.hot{background:rgba(255,87,34,.1);border-color:rgba(255,87,34,.3);color:var(--hred);}
+.hp.warm{background:rgba(255,152,0,.1);border-color:rgba(255,152,0,.3);color:var(--hwarm);}
+.hp.cool{background:rgba(41,182,246,.1);border-color:rgba(41,182,246,.3);color:var(--hcool);}
+.hp.red{background:rgba(239,83,80,.1);border-color:rgba(239,83,80,.3);color:#ef5350;}
+.hp.green{background:rgba(76,175,80,.1);border-color:rgba(76,175,80,.3);color:var(--hgreen);}
+.htbl{width:100%;border-collapse:collapse;font-size:11px;}
+.htbl th{background:var(--hsurface2);padding:6px 9px;text-align:left;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--hborder);}
+.htbl td{padding:6px 9px;border-bottom:1px solid rgba(255,255,255,.03);vertical-align:top;line-height:1.5;}
+.htbl tr:last-child td{border-bottom:none;}
+.hrow{margin-bottom:5px;display:flex;gap:8px;}
+.hrowk{color:var(--muted);font-size:11px;flex-shrink:0;min-width:85px;}
+.hrowv{font-size:11.5px;flex:1;}
+.hflow{margin:9px 0;}
+.hfs{display:flex;gap:9px;margin-bottom:5px;align-items:flex-start;}
+.hfn{width:20px;height:20px;border-radius:50%;background:var(--hred);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:600;}
+.hft{font-size:11.5px;padding-top:2px;line-height:1.5;}
+.hfa{margin-left:10px;color:var(--muted);font-size:11px;margin-bottom:2px;}
+.hmg{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px;}
+.hmi{background:var(--hsurface2);border:1px solid var(--hborder);border-radius:8px;padding:9px 10px;}
+.hml{font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.hmv{font-size:11.5px;line-height:1.5;}
+.hpit{display:flex;gap:9px;margin-bottom:10px;align-items:flex-start;}
+.hpii{font-size:15px;flex-shrink:0;}
+.hpit-t{font-size:11.5px;line-height:1.5;}
+.hpit-t strong{color:var(--hred);}
+.spec{border-radius:9px;overflow:hidden;margin-bottom:13px;border:1px solid var(--hborder);}
+.spec-t{background:var(--hsurface2);padding:8px 12px;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--hborder);}
+.spec-g{display:grid;grid-template-columns:repeat(5,1fr);}
+.si{padding:9px 6px;text-align:center;border-right:1px solid var(--hborder);}
+.si:last-child{border-right:none;}
+.sil{font-size:9px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;color:var(--muted);}
+.sin{font-size:9.5px;font-weight:500;line-height:1.2;}
+.s1{background:rgba(255,193,7,.08);}.s1 .sin{color:var(--hmild);}
+.s2{background:rgba(255,152,0,.1);}.s2 .sin{color:var(--hwarm);}
+.s3{background:rgba(255,87,34,.1);}.s3 .sin{color:var(--hred);}
+.s4{background:rgba(239,83,80,.12);}.s4 .sin{color:#ef5350;}
+.s5{background:rgba(183,28,28,.15);}.s5 .sin{color:#b71c1c;}
+.tbox{background:rgba(41,182,246,.08);border:1px solid rgba(41,182,246,.25);border-radius:8px;padding:11px;margin:7px 0;display:flex;align-items:center;gap:12px;}
+.ttemp{font-family:'Fraunces',serif;font-size:25px;font-weight:700;color:var(--hcool);line-height:1;flex-shrink:0;}
+.tdesc{font-size:11.5px;line-height:1.6;}.tdesc strong{color:var(--text);}
+.tnum{font-family:'Fraunces',serif;font-size:19px;font-weight:700;line-height:1;}
+.tunit{font-size:11px;color:var(--muted);}
+.hdiv{height:1px;background:var(--hborder);margin:9px 0;}
+</style>
+</head>
+<body>
+<!-- MODULE BAR -->
+<div class="module-bar">
+  <div class="module-btn fb active" id="mbtn-fever" onclick="switchModule('fever')"><span class="mi">🌡️</span><span>High-Grade Fever</span></div>
+  <div class="mdiv"></div>
+  <div class="module-btn hb" id="mbtn-heat" onclick="switchModule('heat')"><span class="mi">🔥</span><span>Heat Illness</span></div>
+</div>
+
+<!-- ========== FEVER MODULE ========== -->
+<div id="module-fever" class="module active">
+<div class="fhdr">
+  <div class="fhdr-top">
+    <div class="ficon">🌡️</div>
+    <div><div class="ftitle">High-Grade Fever — ER Reference</div><div class="fsub">Internal Medicine · Emergency Medicine</div></div>
+  </div>
+  <div class="ftabs" id="fTabs">
+    <div class="ftab active" onclick="switchFTab('fddx')">DDx</div>
+    <div class="ftab" onclick="switchFTab('feval')">Evaluation</div>
+    <div class="ftab" onclick="switchFTab('fworkup')">Workup</div>
+    <div class="ftab" onclick="switchFTab('fmgmt')">Management</div>
+    <div class="ftab" onclick="switchFTab('fmonitor')">Monitoring</div>
+    <div class="ftab" onclick="switchFTab('fpearls')">Pearls &amp; Pits</div>
+  </div>
+</div>
+<div class="fcontent">
+
+<!-- FEVER DDx -->
+<div class="fpanel active" id="ftab-fddx">
+<div class="fa fa-red"><div class="fat">⚡ Don't Miss — Life Threats First</div>Sepsis/septic shock · Meningitis/encephalitis · Bacterial endocarditis · Necrotizing fasciitis · Malaria · Typhoid with complications · NMS · Serotonin syndrome · SJS/TEN</div>
+<div class="fsec">Infectious — Most Common</div>
+
+<div class="fcard open" id="fc1"><div class="fchdr" onclick="tFC('fc1')"><div class="fdot dot-red"></div><div class="fcname">Sepsis / Septic Shock</div><div class="fbadge c-red">PRIORITY</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="flbl">Source hunt</div><div class="ftags"><span class="ftag">Pneumonia (most common)</span><span class="ftag">UTI/Urosepsis</span><span class="ftag">Abdominal/GI</span><span class="ftag">Biliary</span><span class="ftag">SSTI</span><span class="ftag">Line infection</span><span class="ftag">Endocarditis</span><span class="ftag">Meningitis</span></div>
+<div class="flbl">Clues</div><ul class="fl"><li>AMS out of proportion to fever</li><li>HR &gt;100, RR &gt;20, MAP &lt;65</li><li>Skin mottling, cap refill &gt;3s, cold extremities</li><li>Hyperlactatemia (&gt;2 mmol/L = sepsis, &gt;4 = shock)</li><li>SOFA score ≥2 above baseline</li></ul></div></div>
+
+<div class="fcard" id="fc2"><div class="fchdr" onclick="tFC('fc2')"><div class="fdot dot-red"></div><div class="fcname">CNS Infection</div><div class="fbadge c-red">CRITICAL</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="ftags"><span class="ftag">Bacterial meningitis</span><span class="ftag">Viral meningitis</span><span class="ftag">Encephalitis (HSV!)</span><span class="ftag">Brain abscess</span><span class="ftag">TB meningitis</span></div>
+<ul class="fl"><li>Classic triad present in only 44% — Fever + Neck stiffness + AMS</li><li>Kernig's/Brudzinski's — low sensitivity, don't trust absence</li><li><span class="hi">Petechial rash → N. meningitidis until proven otherwise</span></li><li>Focal neuro deficits → CT before LP (but don't delay antibiotics!)</li></ul></div></div>
+
+<div class="fcard" id="fc3"><div class="fchdr" onclick="tFC('fc3')"><div class="fdot dot-orange"></div><div class="fcname">Respiratory Tract Infections</div><div class="fbadge c-orange">COMMON</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="ftags"><span class="ftag">CAP/HAP</span><span class="ftag">Severe influenza</span><span class="ftag">COVID-19</span><span class="ftag">Lung abscess</span><span class="ftag">Empyema</span></div>
+<div class="flbl">Severity Scoring</div><ul class="fl"><li><b>CURB-65</b> — Confusion, Urea &gt;7, RR ≥30, BP &lt;90/60, Age ≥65</li><li>CURB ≥2 → admit; ≥3 → ICU evaluation</li><li>SpO2 &lt;92% on room air = immediate concern</li></ul></div></div>
+
+<div class="fcard" id="fc4"><div class="fchdr" onclick="tFC('fc4')"><div class="fdot dot-orange"></div><div class="fcname">Tropical / Endemic Infections</div><div class="fbadge c-orange">INDONESIA — HIGH PRIOR</div><div class="fchev">▶</div></div>
+<div class="fcbody"><table class="ftbl"><tr><th>Dx</th><th>Key Clue</th><th>Window</th></tr>
+<tr><td>Malaria</td><td>Cyclical fever, thrombocytopenia, travel, splenomegaly</td><td>Any febrile</td></tr>
+<tr><td>Typhoid</td><td>Stepwise fever, relative bradycardia, rose spots</td><td>Week 1–3</td></tr>
+<tr><td>Dengue</td><td>Retro-orbital pain, rash, thrombocytopenia, leukopenia, NS1+</td><td>Day 3–7</td></tr>
+<tr><td>Leptospirosis</td><td>Weil's (jaundice+AKI+hemorrhage), conjunctival suffusion, calf myalgia, water exposure</td><td>Variable</td></tr>
+<tr><td>Rickettsia / Scrub typhus</td><td>Eschar (skin folds) + fever + headache + maculopapular rash, thrombocytopenia</td><td>Week 1–2</td></tr>
+<tr><td>Chikungunya</td><td>Incapacitating polyarthralgia, fever, rash</td><td>Acute</td></tr></table></div></div>
+
+<div class="fcard" id="fc5"><div class="fchdr" onclick="tFC('fc5')"><div class="fdot dot-yellow"></div><div class="fcname">Intra-abdominal Infections</div><div class="fbadge c-yellow">COMMON</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="ftags"><span class="ftag">Appendicitis</span><span class="ftag">Peritonitis</span><span class="ftag">Cholangitis</span><span class="ftag">Cholecystitis</span><span class="ftag">Liver abscess</span><span class="ftag">Diverticulitis</span><span class="ftag">SBP</span></div>
+<ul class="fl"><li>Charcot's Triad (cholangitis): RUQ pain + Fever + Jaundice</li><li>Reynolds' Pentad: + Shock + AMS → biliary sepsis, urgent decompression</li></ul></div></div>
+
+<div class="fcard" id="fc6"><div class="fchdr" onclick="tFC('fc6')"><div class="fdot dot-cyan"></div><div class="fcname">Urinary Tract Infections</div><div class="fbadge c-cyan">COMMON</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="ftags"><span class="ftag">Pyelonephritis</span><span class="ftag">Urosepsis</span><span class="ftag">Prostatitis</span><span class="ftag">Complicated UTI</span></div>
+<ul class="fl"><li>Flank/CVA tenderness → pyelonephritis</li><li>Perineal pain + obstructive voiding in men → prostatitis (avoid urethral catheter)</li><li><span class="hi">Elderly with AMS + no obvious source → always dip urine</span></li></ul></div></div>
+
+<div class="fcard" id="fc7"><div class="fchdr" onclick="tFC('fc7')"><div class="fdot dot-green"></div><div class="fcname">Skin, Soft Tissue &amp; Bone</div><div class="fbadge c-red">DON'T MISS NECRO</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="ftags"><span class="ftag">Cellulitis</span><span class="ftag">Necrotizing fasciitis</span><span class="ftag">Abscess</span><span class="ftag">Septic arthritis</span><span class="ftag">Osteomyelitis</span></div>
+<ul class="fl"><li><b>Necrotizing fasciitis:</b> pain out of proportion, woody induration, crepitus, skin necrosis — LRINEC ≥6 = high risk</li><li><span class="hi">Surgical emergency — don't delay for imaging if clinical suspicion high</span></li><li>Monoarthritis + fever = septic joint until proven otherwise; aspirate before antibiotics</li></ul></div></div>
+
+<div class="fsec">Non-Infectious Causes</div>
+
+<div class="fcard" id="fc8"><div class="fchdr" onclick="tFC('fc8')"><div class="fdot dot-purple"></div><div class="fcname">Drug Fever &amp; Hyperthermia Syndromes</div><div class="fbadge c-red">DON'T MISS</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="fa fa-cyan" style="margin-bottom:8px"><div class="fat">Key Distinction</div>These are NOT fever — antipyretics are futile. Hypothalamic set point is NOT raised. Management is mechanism-specific. Full protocols → Heat Illness module.</div>
+<table class="ftbl"><tr><th>Syndrome</th><th>Key Clue</th><th>Onset</th></tr>
+<tr><td>Drug fever</td><td>Well-appearing, bradycardia-temp dissociation, no source, new drug</td><td>Days–weeks</td></tr>
+<tr><td>NMS</td><td>Antipsychotic, rigidity + AMS + autonomic instability, CK ↑↑</td><td>Days–weeks</td></tr>
+<tr><td>Serotonin syndrome</td><td>Serotonergic drugs, clonus/hyperreflexia, AMS, autonomic</td><td>Hours</td></tr>
+<tr><td>Malignant hyperthermia</td><td>Volatile anesthetics/sux, OR setting, rigidity, CK ↑↑↑</td><td>Minutes</td></tr>
+<tr><td>Thyroid storm</td><td>Hyperthyroid + trigger; Burch-Wartofsky ≥45</td><td>Hours</td></tr></table></div></div>
+
+<div class="fcard" id="fc9"><div class="fchdr" onclick="tFC('fc9')"><div class="fdot dot-blue"></div><div class="fcname">Hematologic / Oncologic</div><div class="fbadge c-blue">DON'T OVERLOOK</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="ftags"><span class="ftag">Febrile neutropenia</span><span class="ftag">Lymphoma (B-symptoms)</span><span class="ftag">Leukemia</span><span class="ftag">TTP/HUS</span><span class="ftag">HLH</span></div>
+<div class="flbl">Febrile Neutropenia</div><ul class="fl"><li>ANC &lt;500 + Temp ≥38.3°C = medical emergency; broad-spectrum antibiotics within <b>1 hour</b></li></ul>
+<div class="flbl">HLH — Think When</div><ul class="fl"><li>Persistent fever refractory to antibiotics + splenomegaly + bicytopenia</li><li>Ferritin &gt;500 (suggestive) → &gt;10,000 (highly specific) · HScore ≥169 = &gt;93% probability</li></ul></div></div>
+
+<div class="fcard" id="fc10"><div class="fchdr" onclick="tFC('fc10')"><div class="fdot dot-pink"></div><div class="fcname">Rheumatologic / Inflammatory &amp; Other</div><div class="fbadge c-pink">CONSIDER</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="ftags"><span class="ftag">Adult-onset Still's</span><span class="ftag">SLE flare</span><span class="ftag">Vasculitis</span><span class="ftag">Acute rheumatic fever</span><span class="ftag">Crystal arthropathy</span></div>
+<ul class="fl"><li><b>Adult Still's</b> — quotidian fever, salmon evanescent rash, arthritis, ferritin &gt;1000</li><li><b>SLE</b> — always rule out infection before attributing fever to disease activity</li><li><b>Endocarditis:</b> fever + new murmur = endocarditis until proven otherwise; Osler nodes, Janeway lesions, splinter hemorrhages, Roth spots</li><li><b>FUO:</b> Temp &gt;38.3°C ×3 occasions over &gt;3 weeks; categories: Infectious 35% / Neoplastic 20% / Rheumatologic 15%</li></ul></div></div>
+</div><!-- end fddx -->
+
+<!-- FEVER EVALUATION -->
+<div class="fpanel" id="ftab-feval">
+<div class="fa fa-red"><div class="fat">🚨 First 5 Minutes</div>ABC · IV access · Monitor (HR, BP, SpO2, RR, Temp) · Mental status · Red flags?</div>
+<div class="fsec">History — Targeted</div>
+<div class="fcard open" id="fe1"><div class="fchdr" onclick="tFC('fe1')"><div class="fdot dot-cyan"></div><div class="fcname">Key History Points</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="fg2">
+<div class="fmini"><div class="fmini-t">Fever Pattern</div><ul class="fl"><li>Duration, onset</li><li>Continuous vs cyclical</li><li>Responds to antipyretic?</li><li>Night sweats?</li></ul></div>
+<div class="fmini"><div class="fmini-t">Associated Sx</div><ul class="fl"><li>Headache/stiff neck</li><li>Cough/dyspnea</li><li>Dysuria/flank pain</li><li>Abdominal pain</li><li>Rash/joint pain</li></ul></div>
+<div class="fmini"><div class="fmini-t">Exposure Hx</div><ul class="fl"><li>Travel/endemic areas</li><li>Animal/water/flood</li><li>Sick contacts</li><li>Insect bites/eschar</li></ul></div>
+<div class="fmini"><div class="fmini-t">Risk Factors</div><ul class="fl"><li>Immunosuppressed?</li><li>HIV, malignancy, chemo</li><li>DM, CKD, cirrhosis</li><li>Recent procedures/lines</li><li>IV drug use</li></ul></div>
+</div>
+<div class="flbl">Drug History</div><ul class="fl"><li>Antibiotics prior to ER — will affect cultures</li><li>Antipsychotics, SSRIs, tramadol (hyperthermia risk)</li><li>Any new medication in past 2–4 weeks (drug fever)</li></ul></div></div>
+
+<div class="fcard" id="fe2"><div class="fchdr" onclick="tFC('fe2')"><div class="fdot dot-orange"></div><div class="fcname">Systematic Exam Priorities</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="flbl">Vitals Interpretation</div>
+<table class="ftbl"><tr><th>Finding</th><th>Implication</th></tr>
+<tr><td>Temp &gt;39.5°C</td><td>Higher suspicion for bacteremia/serious infection</td></tr>
+<tr><td>Relative bradycardia</td><td>Typhoid, drug fever, Legionella, brucellosis — Faget's sign</td></tr>
+<tr><td>Narrow pulse pressure + tachycardia</td><td>Early distributive shock</td></tr>
+<tr><td>Temp &gt;41°C</td><td>Think hyperthermia syndrome, not just infection</td></tr></table>
+<div class="flbl">Exam Red Flags</div><ul class="fl">
+<li><b>Eyes:</b> Conjunctival suffusion (leptospira), icterus, Roth spots (endocarditis)</li>
+<li><b>Neck:</b> Stiffness (meningismus), LAP, JVP</li>
+<li><b>Chest:</b> Crackles, pleural rub, murmur (endocarditis!)</li>
+<li><b>Abdomen:</b> Hepatosplenomegaly, Murphy's, peritonism</li>
+<li><b>Skin:</b> Petechiae, purpura, maculopapular, eschar, jaundice, mottling, track marks</li>
+<li><b>Neuro:</b> GCS, focal signs, meningismus, clonus (serotonin syndrome)</li>
+<li><b>Extremities:</b> Osler nodes, Janeway lesions, splinter hemorrhages</li></ul></div></div>
+
+<div class="fcard" id="fe3"><div class="fchdr" onclick="tFC('fe3')"><div class="fdot dot-green"></div><div class="fcname">Sepsis Scoring &amp; Fever Patterns</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="flbl">qSOFA (bedside)</div><ul class="fl"><li>RR ≥22 · AMS · SBP ≤100 — Score ≥2 = high risk</li><li><span class="hi">Low sensitivity — don't use to rule out sepsis</span></li></ul>
+<div class="flbl">SOFA</div><ul class="fl"><li>Respiratory · Coagulation · Liver · CV · CNS · Renal — increase ≥2 from baseline = organ dysfunction</li></ul>
+<div class="flbl">Fever Patterns</div>
+<table class="ftbl"><tr><th>Pattern</th><th>Causes</th></tr>
+<tr><td>Continuous (variation &lt;1°C)</td><td>Typhoid, lobar pneumonia, rickettsial</td></tr>
+<tr><td>Intermittent (spikes, normal periods)</td><td>Malaria, septicemia, lymphoma</td></tr>
+<tr><td>Tertian (every 48h)</td><td>P. vivax, P. ovale</td></tr>
+<tr><td>Quartan (every 72h)</td><td>P. malariae</td></tr>
+<tr><td>Pel-Ebstein (weeks fever/afebrile)</td><td>Hodgkin's lymphoma</td></tr></table></div></div>
+</div><!-- end feval -->
+
+<!-- FEVER WORKUP -->
+<div class="fpanel" id="ftab-fworkup">
+<div class="fa fa-orange"><div class="fat">⚠️ Culture before antibiotics — but don't delay antibiotics for culture</div>In sepsis: draw cultures → antibiotics within 1 hour. Never delay &gt;45 min waiting for a "clean" sample.</div>
+<div class="fsec">Tier 1 — All Febrile Patients</div>
+<div class="fcard open" id="fw1"><div class="fchdr" onclick="tFC('fw1')"><div class="fdot dot-blue"></div><div class="fcname">Universal First-Line Labs</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="flbl">Blood</div><ul class="fl">
+<li><b>CBC + diff</b> — leukocytosis (bacterial), leukopenia (typhoid, dengue, severe viral), thrombocytopenia</li>
+<li><b>Blood culture ×2</b> — different sites, before antibiotics</li>
+<li><b>CRP / Procalcitonin</b> — PCT &gt;0.5 bacterial; &gt;2 bacteremia; use for de-escalation</li>
+<li><b>LFT</b> — hepatitis, dengue, leptospira, typhoid, sepsis</li>
+<li><b>RFT / electrolytes</b> — AKI in sepsis, leptospira</li>
+<li><b>Coagulation (PT/APTT)</b> — DIC screen if sepsis/dengue</li>
+<li><b>Peripheral blood smear</b> — malaria, dengue (atypical lymphs), TTP</li>
+<li><b>Blood glucose</b> — hyperglycemia in sepsis, hypoglycemia in malaria</li></ul>
+<div class="flbl">Urine &amp; Imaging</div><ul class="fl">
+<li>Urinalysis + urine MC&amp;S</li>
+<li>CXR — pneumonia, effusion, lung abscess; SpO2 drives urgency</li></ul></div></div>
+
+<div class="fsec">Tier 2 — Directed by Context</div>
+<div class="fcard" id="fw2"><div class="fchdr" onclick="tFC('fw2')"><div class="fdot dot-orange"></div><div class="fcname">Targeted Investigations</div><div class="fchev">▶</div></div>
+<div class="fcbody"><table class="ftbl"><tr><th>Suspected Dx</th><th>Order</th></tr>
+<tr><td>Sepsis/shock</td><td>ABG (lactate!), serial lactate, POCUS/echo</td></tr>
+<tr><td>Meningitis</td><td>CT brain → LP (CSF: cell count, glucose, protein, culture, Gram, HSV PCR)</td></tr>
+<tr><td>Malaria</td><td>Thick + thin PBS ×3 q6h, RDT (HRP2/pLDH)</td></tr>
+<tr><td>Dengue</td><td>NS1 Ag (D1–5), IgM (D5+), serial CBC (rising HCT + falling plt = plasma leakage)</td></tr>
+<tr><td>Typhoid</td><td>Typhidot IgM (D4+); blood culture gold std; Widal unreliable as single titer</td></tr>
+<tr><td>Leptospirosis</td><td>IgM ELISA/RDT, LFT, RFT, UA</td></tr>
+<tr><td>Endocarditis</td><td>Blood cultures ×3, ECG, TTE → TEE</td></tr>
+<tr><td>Intra-abdominal</td><td>USS abdomen/pelvis, CT abdomen with contrast</td></tr>
+<tr><td>HLH</td><td>Ferritin, triglycerides, fibrinogen, soluble CD25, BM biopsy</td></tr>
+<tr><td>HIV-related fever</td><td>CD4 count, HIV VL, Cryptococcal Ag if CD4 &lt;100</td></tr>
+<tr><td>TB</td><td>Sputum AFB ×3, GeneXpert, CXR, ADA</td></tr>
+<tr><td>NMS/Serotonin</td><td>CK, metabolic panel, ECG, temperature trending</td></tr>
+<tr><td>Scrub/Rickettsia</td><td>Clinical diagnosis; doxycycline empirically; Weil-Felix low sensitivity</td></tr></table></div></div>
+</div><!-- end fworkup -->
+
+<!-- FEVER MANAGEMENT -->
+<div class="fpanel" id="ftab-fmgmt">
+<div class="fsec">Sepsis Bundle — Hour-1</div>
+<div class="fcard open" id="fm1"><div class="fchdr" onclick="tFC('fm1')"><div class="fdot dot-red"></div><div class="fcname">Surviving Sepsis Campaign 2024</div><div class="fbadge c-red">1-HOUR BUNDLE</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="ftl">
+<div class="ftli"><div class="ftlt">T=0</div><div class="ftlx">Measure lactate (repeat in 2h if &gt;2). Draw blood cultures ×2 before antibiotics.</div></div>
+<div class="ftli"><div class="ftlt">≤1h</div><div class="ftlx">Broad-spectrum IV antibiotics. Septic shock: within 1h. Sepsis without shock: within 3h.</div></div>
+<div class="ftli"><div class="ftlt">≤1h</div><div class="ftlx">IV crystalloid 30 mL/kg if hypotension or lactate ≥4. Reassess frequently — use dynamic fluid assessment (POCUS, PLR, PPV) not blind 30 mL/kg in heart failure.</div></div>
+<div class="ftli"><div class="ftlt">≤1h</div><div class="ftlx">Vasopressors if MAP &lt;65 despite resuscitation. Norepinephrine first choice. Target MAP ≥65.</div></div>
+<div class="ftli"><div class="ftlt">Ongoing</div><div class="ftlx">Source control — drain abscess, remove infected line, consult surgery.</div></div>
+</div></div></div>
+
+<div class="fsec">Antipyretics</div>
+<div class="fcard" id="fm2"><div class="fchdr" onclick="tFC('fm2')"><div class="fdot dot-yellow"></div><div class="fcname">Fever Management — When and How</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="fa fa-cyan" style="margin-bottom:8px"><div class="fat">Conceptual Point</div>Fever ≠ enemy. It's a host defense. Treat for patient comfort or if ≥39.5°C causing hemodynamic strain. Aggressive antipyresis in mild-moderate fever not evidenced to improve outcomes.</div>
+<div class="drow"><div class="dname">Paracetamol (IV/PO)</div><div class="ddose">500–1000mg q6h PO; IV 1g over 15 min</div><div class="dnote">First choice; safe across most conditions</div></div>
+<div class="drow"><div class="dname">Ibuprofen</div><div class="ddose">400mg q8h PO with food</div><div class="dnote">Avoid dengue (bleeding risk), GI bleed, AKI, CKD</div></div>
+<div class="drow"><div class="dname">Mefenamic acid</div><div class="ddose">500mg q8h PO</div><div class="dnote">Common locally; same NSAID caveats</div></div>
+<div class="drow"><div class="dname">Metamizole (Antalgin)</div><div class="ddose">500mg–1g IV/PO</div><div class="dnote">Avoid in dengue; agranulocytosis with prolonged use</div></div></div></div>
+
+<div class="fsec">Empiric Antibiotics</div>
+<div class="fcard" id="fm3"><div class="fchdr" onclick="tFC('fm3')"><div class="fdot dot-green"></div><div class="fcname">Empiric Antibiotics by Source</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="fa fa-yellow" style="margin-bottom:8px"><div class="fat">De-escalation Principle</div>Start broad, narrow at 48–72h based on culture results and clinical response.</div>
+<table class="ftbl"><tr><th>Source</th><th>First-line Empiric</th><th>Notes</th></tr>
+<tr><td>CAP (moderate)</td><td>Amoxicillin + azithromycin PO; or levofloxacin PO</td><td>CURB ≥2 → IV ceftriaxone + azithromycin</td></tr>
+<tr><td>CAP (severe/ICU)</td><td>Ceftriaxone 2g IV + azithromycin IV</td><td>Add oseltamivir if flu; cover atypicals</td></tr>
+<tr><td>UTI/Urosepsis</td><td>Ceftriaxone 1–2g IV; gentamicin if ESBL risk</td><td>Per local antibiogram</td></tr>
+<tr><td>Intra-abdominal</td><td>Ceftriaxone + metronidazole; or pip-tazo</td><td>Surgical source control critical</td></tr>
+<tr><td>Meningitis</td><td>Ceftriaxone 2g IV q12h + dexamethasone 0.15mg/kg q6h ×4d</td><td>Add ampicillin (Listeria risk); acyclovir if encephalitis</td></tr>
+<tr><td>Sepsis (unknown)</td><td>Pip-tazo or ceftriaxone + metronidazole</td><td>Meropenem if MDRO risk/ICU/immunocomp</td></tr>
+<tr><td>Febrile neutropenia</td><td>Pip-tazo or cefepime IV</td><td>Add vancomycin if MRSA risk/mucositis/line</td></tr>
+<tr><td>Necrotizing fasciitis</td><td>Meropenem + clindamycin + vancomycin</td><td>SURGERY is primary tx</td></tr>
+<tr><td>Typhoid</td><td>Ceftriaxone 1–2g IV OD; cipro 500mg BD PO (if sensitive)</td><td>Azithromycin for uncomplicated</td></tr>
+<tr><td>Malaria (falciparum)</td><td>Artesunate IV (severe); DHP PO (uncomplicated)</td><td>Never monotherapy; follow Indonesian guidelines</td></tr>
+<tr><td>Leptospirosis</td><td>Penicillin G 1.5MU IV q6h; doxycycline 100mg BD PO (mild)</td><td>Ceftriaxone if severe</td></tr>
+<tr><td>Scrub/Rickettsia</td><td>Doxycycline 100mg BD ×7–14d</td><td>Don't wait for confirmation; clinical response confirms</td></tr></table></div></div>
+
+<div class="fsec">Special Drug Management</div>
+<div class="fcard" id="fm4"><div class="fchdr" onclick="tFC('fm4')"><div class="fdot dot-purple"></div><div class="fcname">NMS · Serotonin Syndrome · Thyroid Storm</div><div class="fbadge c-red">URGENT</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="fa fa-orange" style="margin-bottom:8px"><div class="fat">Note</div>Full cooling protocols → Heat Illness module. This covers drug-specific management only.</div>
+<div class="flbl">NMS</div><ul class="fl"><li>Stop offending antipsychotic immediately</li><li><b>Bromocriptine</b> 2.5mg PO TID (dopamine agonist)</li><li><b>Dantrolene</b> 1–2.5mg/kg IV if severe rigidity/hyperthermia</li><li>Benzodiazepines for muscle relaxation; monitor CK, RFT</li></ul>
+<div class="flbl">Serotonin Syndrome</div><ul class="fl"><li>Discontinue all serotonergic agents</li><li><b>Cyproheptadine</b> 12mg PO loading, then 2mg q2h (5HT2A antagonist)</li><li>Benzos for agitation; intubate if temp &gt;41.1°C or severe rigidity</li></ul>
+<div class="flbl">Thyroid Storm</div><ul class="fl"><li>PTU 500–1000mg loading then 250mg q4h (blocks synthesis + T4→T3)</li><li>Lugol's iodine 1h after PTU (blocks release)</li><li>Propranolol 60–80mg PO q4–6h (adrenergic control)</li><li>Hydrocortisone 100mg IV q8h (adrenal support + blocks T4→T3)</li></ul></div></div>
+
+<div class="fcard" id="fm5"><div class="fchdr" onclick="tFC('fm5')"><div class="fdot dot-blue"></div><div class="fcname">Dengue — Specific Management</div><div class="fbadge c-orange">INDONESIA COMMON</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="fa fa-red" style="margin-bottom:8px"><div class="fat">No Specific Antiviral — Supportive Only</div>Fluid management is the key intervention. Guided by phase and severity.</div>
+<div class="flbl">WHO Classification</div><div class="ftags"><span class="ftag">Dengue without warning signs</span><span class="ftag warn">Dengue + warning signs</span><span class="ftag hi">Severe dengue</span></div>
+<div class="flbl">Warning Signs (admit if present)</div><ul class="fl"><li>Abdominal pain/tenderness · Persistent vomiting · Clinical fluid accumulation</li><li>Mucosal bleeding · Lethargy/restlessness · Liver enlargement &gt;2cm</li><li>HCT rise with rapid platelet drop</li></ul>
+<div class="flbl">Fluid Strategy by Phase</div><ul class="fl"><li><b>Febrile (D1–3):</b> Oral hydration; paracetamol only — NO NSAIDs, NO metamizole</li><li><b>Critical (D3–7):</b> Crystalloid guided by HCT; avoid over-hydration</li><li><b>Recovery:</b> Reduce fluids — reabsorption can cause fluid overload</li></ul></div></div>
+</div><!-- end fmgmt -->
+
+<!-- FEVER MONITORING -->
+<div class="fpanel" id="ftab-fmonitor">
+<div class="fsec">Vitals Monitoring</div>
+<div class="fcard open" id="fmn1"><div class="fchdr" onclick="tFC('fmn1')"><div class="fdot dot-blue"></div><div class="fcname">Continuous Parameters</div><div class="fchev">▶</div></div>
+<div class="fcbody"><table class="ftbl"><tr><th>Parameter</th><th>Target / Alert Threshold</th><th>Frequency</th></tr>
+<tr><td>Temperature</td><td>Rising = deterioration; persistently &gt;39.5 after antipyretics = concern</td><td>q2h initially</td></tr>
+<tr><td>HR</td><td>Trending down = responding; persistent tachycardia = inadequate control</td><td>Continuous</td></tr>
+<tr><td>BP / MAP</td><td>MAP ≥65 mmHg; SBP &gt;90</td><td>Continuous if sepsis</td></tr>
+<tr><td>SpO2</td><td>≥95% room air; ≥92% acceptable</td><td>Continuous</td></tr>
+<tr><td>RR</td><td>&gt;22 = concerning; &gt;30 = critical</td><td>q1h</td></tr>
+<tr><td>GCS / AMS</td><td>Any deterioration = escalate urgently</td><td>q1h</td></tr>
+<tr><td>UO</td><td>≥0.5 mL/kg/h; oliguria = AKI/underperfusion</td><td>Hourly if IDC in</td></tr></table></div></div>
+
+<div class="fsec">Lab Monitoring</div>
+<div class="fcard" id="fmn2"><div class="fchdr" onclick="tFC('fmn2')"><div class="fdot dot-cyan"></div><div class="fcname">Serial Labs</div><div class="fchev">▶</div></div>
+<div class="fcbody"><table class="ftbl"><tr><th>Lab</th><th>Frequency</th><th>Why</th></tr>
+<tr><td>Lactate</td><td>q2h until &lt;2 or downtrend confirmed</td><td>Clearance = resuscitation adequacy</td></tr>
+<tr><td>CBC</td><td>q6–12h (dengue q6h critical phase)</td><td>Platelet drop, WBC trend</td></tr>
+<tr><td>RFT</td><td>q12–24h</td><td>AKI development</td></tr>
+<tr><td>Coag</td><td>q12h if DIC risk</td><td>PT, APTT, fibrinogen, D-dimer</td></tr>
+<tr><td>Blood cultures</td><td>Sensitivity results at 48–72h</td><td>De-escalation decision</td></tr>
+<tr><td>Blood gas</td><td>q2–4h if on vasopressors/ventilated</td><td>Acid-base, oxygenation</td></tr></table>
+<div class="flbl">Dengue-Specific</div><ul class="fl"><li>Day 3–7 = <b>critical phase</b> — plasma leakage risk</li><li>Serial HCT — rise ≥20% = significant hemoconcentration</li><li>Platelet &lt;20,000 = prophylactic transfusion consideration</li><li>Dengue shock: narrow pulse pressure, cold extremities</li></ul></div></div>
+
+<div class="fsec">Disposition</div>
+<div class="fcard" id="fmn3"><div class="fchdr" onclick="tFC('fmn3')"><div class="fdot dot-green"></div><div class="fcname">Admit vs Discharge</div><div class="fchev">▶</div></div>
+<div class="fcbody"><div class="fg2">
+<div class="fmini"><div class="fmini-t" style="color:var(--red)">🛏️ Admit (Ward/ICU)</div><ul class="fl"><li>Sepsis or septic shock</li><li>Suspected meningitis</li><li>Severe malaria or dengue</li><li>Febrile neutropenia</li><li>Hyperthermia syndrome</li><li>Failure of oral antibiotics</li><li>Extremes of age + comorbid</li><li>Unreliable follow-up</li></ul></div>
+<div class="fmini"><div class="fmini-t" style="color:var(--green)">🏠 Safe Discharge</div><ul class="fl"><li>Well-appearing, tolerating PO</li><li>Identified benign source</li><li>No red flag features</li><li>Reliable follow-up arranged</li><li>Clear return precautions given</li></ul></div>
+</div></div></div>
+</div><!-- end fmonitor -->
+
+<!-- FEVER PEARLS & PITS -->
+<div class="fpanel" id="ftab-fpearls">
+<div class="fsec">⚡ Pearls</div>
+<div class="fa fa-cyan"><div class="fat">Fever Pattern Recognition</div>Relative bradycardia (pulse-temperature dissociation): Typhoid, Legionella, Brucella, drug fever, psittacosis. Genuinely useful bedside clue most juniors miss.</div>
+<div class="fa fa-green"><div class="fat">Malaria Rule in Indonesia</div>Any unexplained fever from/traveled to endemic area (Kalimantan, Papua, NTT, Sulawesi) = malaria until proven otherwise. One negative smear doesn't rule it out — repeat ×3 at 6-hourly intervals.</div>
+<div class="fa fa-cyan"><div class="fat">Blood Culture Timing</div>Most likely positive during fever spikes or chills. Two sets from different sites: sensitivity ~80% vs ~65% single set. Always two sets if giving IV antibiotics.</div>
+<div class="fa fa-green"><div class="fat">Dengue vs Typhoid Confusion</div>Both: fever + thrombocytopenia + leukopenia. Dengue: retro-orbital pain, rash, NS1+. Typhoid: relative bradycardia, rose spots, Typhidot IgM+, stepwise fever. They coexist — test for both.</div>
+<div class="fa fa-cyan"><div class="fat">LP Timing in Meningitis</div>Ceftriaxone + dexamethasone BEFORE LP if deteriorating. 30-min delay for LP acceptable in stable patients. 3-hour delay for antibiotics is not.</div>
+<div class="fa fa-green"><div class="fat">Steroids in Meningitis</div>Dexamethasone before or with first antibiotic dose. Proven benefit for S. pneumoniae — reduces hearing loss and neurological sequelae. Don't skip it.</div>
+
+<div class="fsec">🕳️ Pitfalls</div>
+<div class="fa fa-red"><div class="fat">Pitfall: Anchoring on Dengue</div>Fever + thrombocytopenia reflexively becomes "dengue." Miss rates for malaria, typhoid, leptospirosis, and HLH are high. If it doesn't fit the dengue timeline or responds poorly — broaden your thinking.</div>
+<div class="fa fa-orange"><div class="fat">Pitfall: NSAIDs in Dengue</div>Ibuprofen, mefenamic acid, metamizole — all increase bleeding risk in dengue thrombocytopenia. Paracetamol only. This causes real harm and it's common in Indonesia.</div>
+<div class="fa fa-red"><div class="fat">Pitfall: Missing Drug Fever</div>Still febrile on day 5 of antibiotics, cultures negative, "looks ok." Clue: well-appearing, bradycardia-fever dissociation, no localizing sign, resolves 72h after stopping the drug. Don't reflexively escalate antibiotics.</div>
+<div class="fa fa-orange"><div class="fat">Pitfall: Over-relying on WBC</div>Leukocytosis ≠ bacterial. Leukopenia doesn't mean "viral" — typhoid, severe sepsis, dengue, HLH all cause leukopenia. Context always.</div>
+<div class="fa fa-red"><div class="fat">Pitfall: Fever in Immunocompromised</div>Cannot mount a proper febrile response. Temp 37.8°C with ANC of 200 is an emergency. Don't be reassured by "mild" fever.</div>
+<div class="fa fa-orange"><div class="fat">Pitfall: Widal Test Misuse</div>Poor specificity — false positives from prior infection, vaccination, cross-reactivity. Single titer diagnostically unreliable. Typhidot IgM is more useful acutely.</div>
+<div class="fa fa-red"><div class="fat">Pitfall: Fever Without Source = Discharge</div>"Viral fever, paracetamol, come back if worse" — and they return in 24h in septic shock. If you can't identify a source, either admit or give very specific return precautions.</div>
+
+<div class="fsec">📋 Mnemonics</div>
+<div class="fcard" id="fp1"><div class="fchdr" onclick="tFC('fp1')"><div class="fdot dot-yellow"></div><div class="fcname">Quick Reference</div><div class="fchev">▶</div></div>
+<div class="fcbody">
+<div class="flbl">Relative bradycardia with fever</div><div class="fpr"><span class="fp c-cyan">Typhoid</span><span class="fp c-cyan">Brucellosis</span><span class="fp c-cyan">Legionella</span><span class="fp c-cyan">Drug fever</span><span class="fp c-cyan">Psittacosis</span></div>
+<div class="flbl" style="margin-top:10px">Reynolds' Pentad (biliary sepsis)</div><div class="fpr"><span class="fp c-orange">Fever</span><span class="fp c-orange">Jaundice</span><span class="fp c-orange">RUQ pain</span><span class="fp c-orange">Shock</span><span class="fp c-orange">AMS</span></div>
+<div class="flbl" style="margin-top:10px">Duke Criteria Major</div><div class="fpr"><span class="fp c-blue">+ve blood cultures ×2</span><span class="fp c-blue">Echo evidence (vegetation/abscess)</span></div>
+<div class="flbl" style="margin-top:10px">HLH Key Features (HScore)</div><div class="fpr"><span class="fp c-purple">Fever &gt;38.5</span><span class="fp c-purple">Splenomegaly</span><span class="fp c-purple">Cytopenias ≥2 lines</span><span class="fp c-purple">Hypertriglyceridemia</span><span class="fp c-purple">Fibrinogen ↓</span><span class="fp c-purple">Ferritin ↑↑↑</span></div>
+<div class="flbl" style="margin-top:10px">Dengue Warning Signs</div><div class="fpr"><span class="fp c-orange">Abdominal pain</span><span class="fp c-orange">Lethargy</span><span class="fp c-orange">Liver enlargement</span><span class="fp c-orange">Mucosal bleed</span><span class="fp c-orange">HCT rise + plt drop</span></div>
+</div></div>
+</div><!-- end fpearls -->
+
+</div><!-- fcontent -->
+</div><!-- module-fever -->
+
+<!-- ========== HEAT ILLNESS MODULE ========== -->
+<div id="module-heat" class="module">
+<div class="hhdr">
+  <div class="hhdr-top">
+    <div class="hico">🔥</div>
+    <div><div class="htitle">Heat Illness</div><div class="hsub">Recognition · Spectrum · Cooling · Monitoring · Pearls</div></div>
+  </div>
+  <div class="htabs" id="hTabs">
+    <button class="htab active" onclick="switchHTab('hspectrum')">Spectrum</button>
+    <button class="htab" onclick="switchHTab('hworkup')">Workup</button>
+    <button class="htab" onclick="switchHTab('hcooling')">Cooling</button>
+    <button class="htab" onclick="switchHTab('hmonitor')">Monitoring</button>
+    <button class="htab" onclick="switchHTab('hpitfalls')">Pitfalls &amp; Pearls</button>
+  </div>
+</div>
+<div class="hcontent">
+
+<!-- HEAT SPECTRUM -->
+<div class="hpanel active" id="htab-hspectrum">
+<div class="spec"><div class="spec-t">Heat Illness Continuum</div><div class="spec-g">
+<div class="si s1"><div class="sil">Stage 1</div><div class="sin">Heat Cramps</div></div>
+<div class="si s2"><div class="sil">Stage 2</div><div class="sin">Heat Syncope</div></div>
+<div class="si s3"><div class="sil">Stage 3</div><div class="sin">Heat Exhaustion</div></div>
+<div class="si s4"><div class="sil">Stage 4</div><div class="sin">Classic Heat Stroke</div></div>
+<div class="si s5"><div class="sil">Stage 4b</div><div class="sin">Exertional Heat Stroke</div></div>
+</div></div>
+
+<div class="hcard" id="hc1"><div class="hchdr" onclick="tHC('hc1')"><div class="hctr"><span class="hct" style="color:var(--hmild)">Heat Cramps</span><span class="hbadge hb-mild">Mild</span></div><span class="hchev">▼</span></div>
+<div class="hcbody"><div class="hlbl">Mechanism</div><p style="font-size:12px">Salt depletion + fluid loss. Seen in physically active people who replace losses with free water only — dilutional hyponatremia component.</p>
+<div class="hlbl">Presentation</div><div class="hpl"><span class="hp">Painful muscle spasms</span><span class="hp">Calf / thigh / abdomen</span><span class="hp">Normal/slightly elevated temp</span><span class="hp">Alert, coherent</span></div>
+<div class="ha ha-blue" style="margin-top:8px">No CNS dysfunction. Temp typically &lt;39°C. If altered — upgrade your diagnosis.</div>
+<div class="hlbl">Management</div><div class="hflow">
+<div class="hfs"><div class="hfn">1</div><div class="hft">Oral rehydration with isotonic fluids or sports drinks if alert and tolerating PO</div></div>
+<div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">2</div><div class="hft">IV NS 0.9% if unable to tolerate PO — not pure D5W or free water</div></div>
+<div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">3</div><div class="hft">Rest in cool environment, gentle passive stretching</div></div>
+</div></div></div>
+
+<div class="hcard" id="hc2"><div class="hchdr" onclick="tHC('hc2')"><div class="hctr"><span class="hct" style="color:var(--hmild)">Heat Syncope</span><span class="hbadge hb-mild">Mild</span></div><span class="hchev">▼</span></div>
+<div class="hcbody"><div class="hlbl">Mechanism</div><p style="font-size:12px">Peripheral vasodilation → venous pooling → reduced preload → transient LOC. Usually orthostatically triggered.</p>
+<div class="ha ha-orange">Cardiac syncope (EKG mandatory) and heat exhaustion (persistent AMS) must be excluded. Don't anchor on "just the heat" in patients &gt;40 or with cardiac risk factors.</div>
+<div class="hlbl">Management</div><div class="hflow">
+<div class="hfs"><div class="hfn">1</div><div class="hft">Supine positioning, elevate legs</div></div><div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">2</div><div class="hft">Cool environment, oral/IV rehydration</div></div><div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">3</div><div class="hft">EKG + orthostatic vitals before discharge</div></div>
+</div></div></div>
+
+<div class="hcard" id="hc3"><div class="hchdr" onclick="tHC('hc3')"><div class="hctr"><span class="hct" style="color:var(--hwarm)">Heat Exhaustion</span><span class="hbadge hb-mod">Moderate</span></div><span class="hchev">▼</span></div>
+<div class="hcbody"><div class="hlbl">Definition</div><p style="font-size:12px">Volume and/or salt depletion from heat stress. Core temp typically <strong>37–40°C</strong>. Thermoregulatory mechanism still intact. <strong>No significant CNS dysfunction</strong> — this is the critical distinguishing feature from heat stroke.</p>
+<div style="display:flex;align-items:center;gap:6px;margin:5px 0"><span class="tnum" style="color:var(--hwarm)">37–40</span><span class="tunit">°C core</span></div>
+<div class="hpl"><span class="hp warm">Heavy diaphoresis</span><span class="hp warm">Weakness/fatigue</span><span class="hp warm">Headache/dizziness</span><span class="hp warm">Nausea/vomiting</span><span class="hp warm">Tachycardia/hypotension</span><span class="hp">Mild anxiety/irritability (NOT frank confusion)</span></div>
+<div class="ha ha-orange"><strong>CNS exam is your gatekeeper.</strong> Mild irritability ≠ frank encephalopathy. If GCS dropping → heat stroke until proven otherwise.</div>
+<div class="hlbl">Management</div><div class="hflow">
+<div class="hfs"><div class="hfn">1</div><div class="hft">Remove from hot environment immediately</div></div><div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">2</div><div class="hft">IV NS 0.9% — 1L bolus, reassess</div></div><div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">3</div><div class="hft">Passive/evaporative cooling: fan + mist, ice packs to neck/axilla/groin</div></div><div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">4</div><div class="hft">Monitor temp q15–30 min; target normothermia gradually</div></div>
+</div></div></div>
+
+<div class="hcard" id="hc4"><div class="hchdr" onclick="tHC('hc4')"><div class="hctr"><span class="hct" style="color:#ef5350">Classic Heat Stroke</span><span class="hbadge hb-crit">Critical</span></div><span class="hchev">▼</span></div>
+<div class="hcbody"><div class="hlbl">Profile</div><p style="font-size:12px">Passive — elderly, chronically ill, no vigorous exertion. Develops over hours to days. Classic <em>anhidrosis</em> — though not universal.</p>
+<div style="display:flex;align-items:center;gap:6px;margin:5px 0"><span class="tnum" style="color:#ef5350">&gt;40</span><span class="tunit">°C core + CNS dysfunction = Heat Stroke</span></div>
+<div class="ha ha-red"><strong>Triad:</strong> Hyperthermia &gt;40°C + CNS dysfunction + heat exposure. All three. Don't call it heat stroke without CNS involvement.</div>
+<div class="hlbl">Classic vs Exertional</div>
+<table class="htbl" style="margin-top:6px"><tr><th></th><th>Classic</th><th>Exertional</th></tr>
+<tr><td>Population</td><td>Elderly, sedentary</td><td>Young, athletes/military</td></tr>
+<tr><td>Onset</td><td>Days</td><td>Hours or less</td></tr>
+<tr><td>Sweating</td><td>Absent (classically)</td><td>Present (profuse)</td></tr>
+<tr><td>Rhabdo</td><td>Uncommon</td><td>Common</td></tr>
+<tr><td>DIC</td><td>Less common</td><td>More common</td></tr>
+<tr><td>Lactic acidosis</td><td>Mild</td><td>Severe</td></tr></table>
+<div class="hlbl">CNS Manifestations</div><div class="hpl"><span class="hp red">Confusion/delirium</span><span class="hp red">Combativeness</span><span class="hp red">Seizure</span><span class="hp red">Coma</span><span class="hp red">Ataxia</span><span class="hp red">Dysarthria</span></div>
+</div></div>
+
+<div class="hcard" id="hc5"><div class="hchdr" onclick="tHC('hc5')"><div class="hctr"><span class="hct" style="color:#b71c1c">Exertional Heat Stroke</span><span class="hbadge hb-life">Life-Threatening</span></div><span class="hchev">▼</span></div>
+<div class="hcbody"><div class="hlbl">Profile</div><p style="font-size:12px">Athletes, outdoor laborers, military. Rapid onset. High metabolic heat load overwhelms dissipation.</p>
+<div class="ha ha-red"><strong>Rhabdomyolysis</strong> — CK, RFT, urine myoglobin<br><strong>DIC</strong> — coag panel mandatory<br><strong>Lactic acidosis</strong> — AG gap, lactate<br><strong>Hepatic injury</strong> — LFTs may peak 24–72h later<br><strong>ARDS</strong> in severe cases</div>
+<div class="ha ha-orange">Speed of cooling is the primary determinant of outcome. Every minute at &gt;40°C = more irreversible organ damage. <strong>Time to cool &lt;30 min is the target.</strong></div>
+</div></div>
+
+<div class="hcard" id="hc6"><div class="hchdr" onclick="tHC('hc6')"><div class="hctr"><span class="hct" style="color:var(--hcool)">Special Entities</span><span class="hbadge hb-info">Don't Miss</span></div><span class="hchev">▼</span></div>
+<div class="hcbody">
+<div class="hlbl">Heat Edema</div><p style="font-size:12px">Peripheral pitting edema from vasodilation + fluid shift. Benign. Elevation + cool environment. Don't reflexively diurese — these patients are often volume depleted.</p>
+<div class="hdiv"></div>
+<div class="hlbl">Prickly Heat (Miliaria Rubra)</div><p style="font-size:12px">Sweat duct occlusion → vesicular rash. Indicates impaired sweating — puts them at escalation risk.</p>
+<div class="hdiv"></div>
+<div class="hlbl">Heat Tetany</div><p style="font-size:12px">Hyperventilation-induced respiratory alkalosis → low ionized Ca → carpopedal spasm. Address the hyperventilation, not the calcium (usually).</p>
+<div class="hdiv"></div>
+<div class="hlbl">Drug-Induced Hyperthermia Mimics</div>
+<div class="ha ha-orange">Anticholinergics (dry, hot, delirious) · Sympathomimetics (cocaine/amphetamine) · Serotonin syndrome (clonus/hyperreflexia) · NMS (rigidity, antipsychotics). Detailed drug management → Fever module.</div>
+</div></div>
+</div><!-- end hspectrum -->
+
+<!-- HEAT WORKUP -->
+<div class="hpanel" id="htab-hworkup">
+<div class="hsec">Clinical Assessment</div>
+<div class="hcard open" id="hw1"><div class="hchdr" onclick="tHC('hw1')"><div class="hctr"><span class="hct">Primary Survey &amp; History</span></div><span class="hchev">▼</span></div>
+<div class="hcbody"><div class="hlbl">Vitals — Critical Point</div>
+<div class="ha ha-red"><strong>Rectal temperature is gold standard.</strong> Oral, axillary, and tympanic are unreliable in heat illness. Axillary 38.5°C may be rectal 40.5°C. If you suspect heat stroke — go rectal.</div>
+<div class="hlbl">History Points</div>
+<div class="hrow"><span class="hrowk">Exposure</span><span class="hrowv">Duration, ambient temp, humidity, ventilation, sun exposure</span></div>
+<div class="hrow"><span class="hrowk">Activity</span><span class="hrowv">Exertional vs passive</span></div>
+<div class="hrow"><span class="hrowk">Access to cooling</span><span class="hrowv">AC at home? Elderly living alone?</span></div>
+<div class="hrow"><span class="hrowk">Medications</span><span class="hrowv">Diuretics, anticholinergics, beta-blockers, antipsychotics, stimulants</span></div>
+<div class="hrow"><span class="hrowk">Comorbidities</span><span class="hrowv">CVD, DM, obesity, prior heat illness, hyperthyroidism</span></div>
+<div class="hrow"><span class="hrowk">Onset of AMS</span><span class="hrowv">Before or after collapse?</span></div>
+<div class="hlbl">Focused Exam</div>
+<div class="hrow"><span class="hrowk">Skin</span><span class="hrowv">Wet vs dry — both occur; don't anchor on either</span></div>
+<div class="hrow"><span class="hrowk">Neuro</span><span class="hrowv">GCS, orientation, cerebellar signs, seizure activity</span></div>
+<div class="hrow"><span class="hrowk">CVS</span><span class="hrowv">HR, BP, JVP, peripheral perfusion</span></div>
+<div class="hrow"><span class="hrowk">Muscle</span><span class="hrowv">Tenderness, rigidity (NMS?), tone</span></div>
+</div></div>
+
+<div class="hcard" id="hw2"><div class="hchdr" onclick="tHC('hw2')"><div class="hctr"><span class="hct">Labs &amp; Investigations</span><span class="hbadge hb-info">By Severity</span></div><span class="hchev">▼</span></div>
+<div class="hcbody">
+<div class="hlbl">All Heat Illness</div><div class="hpl"><span class="hp">Elektrolit lengkap / BMP</span><span class="hp">BUN/Creatinine</span><span class="hp">Glucose</span><span class="hp">Urinalysis</span></div>
+<div class="hlbl">Heat Exhaustion &amp; Stroke</div><div class="hpl"><span class="hp warm">CBC</span><span class="hp warm">CK (serial)</span><span class="hp warm">LFT (SGOT/SGPT)</span><span class="hp warm">ABG/VBG</span><span class="hp warm">Lactate</span><span class="hp warm">Uric acid</span></div>
+<div class="hlbl">Heat Stroke / Severe</div><div class="hpl"><span class="hp hot">PT/APTT/INR (DIC screen)</span><span class="hp hot">Fibrinogen</span><span class="hp hot">D-dimer</span><span class="hp hot">Phosphate/Magnesium</span><span class="hp hot">Troponin</span><span class="hp hot">12-lead ECG</span><span class="hp hot">CXR</span><span class="hp hot">Urine myoglobin</span><span class="hp hot">Head CT (if AMS without clear cause)</span></div>
+<div class="ha ha-blue" style="margin-top:8px"><strong>Repeat CK at 6h and 12h</strong> — initial CK may be deceptively normal. Peak often &gt;1000, sometimes &gt;100,000 IU/L. LFTs may peak late (24–72h). Don't call it clean based on arrival labs.</div>
+<div class="hlbl">DDx to Rule Out</div><div class="hpl"><span class="hp red">Sepsis (blood culture, PCT)</span><span class="hp red">Meningitis (LP if appropriate)</span><span class="hp red">Thyroid storm (TSH/FT4)</span><span class="hp red">Serotonin syndrome</span><span class="hp red">NMS</span><span class="hp red">Intracranial bleed</span></div>
+</div></div>
+</div><!-- end hworkup -->
+
+<!-- HEAT COOLING -->
+<div class="hpanel" id="htab-hcooling">
+<div class="tbox"><div class="ttemp">39°C</div><div class="tdesc"><strong>Stop active cooling here.</strong> Not 37°C. Not 36°C. Residual cooling continues after intervention ends — overshoot is real and iatrogenic hypothermia worsens outcomes. Monitor rectal temp continuously.</div></div>
+
+<div class="hsec">Cooling Methods</div>
+<div class="hcard open" id="hcool1"><div class="hchdr" onclick="tHC('hcool1')"><div class="hctr"><span class="hct" style="color:var(--hcool)">Cold Water Immersion (CWI)</span><span class="hbadge hb-green">Gold Standard — Exertional HS</span></div><span class="hchev">▼</span></div>
+<div class="hcbody"><div class="hlbl">Indication</div><p style="font-size:12px">Exertional heat stroke in young, physically fit patients. Fastest cooling rate available: ~0.2°C/min.</p>
+<div class="hlbl">Method</div><p style="font-size:12px">Ice water bath (2–10°C) — immerse torso and limbs. Stir water continuously. Stop at rectal 39°C.</p>
+<div class="ha ha-orange">Requires manpower and airway access. Avoid in elderly/classic HS — paradoxical vasoconstriction can impair heat dissipation. Aspiration risk in obtunded patients.</div></div></div>
+
+<div class="hcard" id="hcool2"><div class="hchdr" onclick="tHC('hcool2')"><div class="hctr"><span class="hct" style="color:var(--hcool)">Evaporative Cooling</span><span class="hbadge hb-info">Classic HS / Most Practical</span></div><span class="hchev">▼</span></div>
+<div class="hcbody"><div class="hlbl">Method</div><p style="font-size:12px">Strip patient, spray <strong>lukewarm (not ice cold)</strong> water over skin, direct fans at high velocity. Ice cold spray causes cutaneous vasoconstriction — traps heat centrally. Rate ~0.1°C/min.</p>
+<div class="hlbl">Adjuncts</div><div class="hpl"><span class="hp cool">Ice packs: neck, axilla, groin</span><span class="hp cool">Room-temp IV NS (not iced)</span><span class="hp cool">Cool environment / AC</span></div>
+<div class="ha ha-blue">Best tolerated in obtunded/elderly. Most practical in Indonesian ER where immersion tanks aren't available.</div></div></div>
+
+<div class="hcard" id="hcool3"><div class="hchdr" onclick="tHC('hcool3')"><div class="hctr"><span class="hct" style="color:var(--hcool)">Internal Cooling</span><span class="hbadge hb-mod">Adjunct / Refractory</span></div><span class="hchev">▼</span></div>
+<div class="hcbody">
+<div class="hrow"><span class="hrowk">NG lavage</span><span class="hrowv">Iced NS through NGT — effective, invasive, aspiration risk</span></div>
+<div class="hrow"><span class="hrowk">Bladder irrigation</span><span class="hrowv">Cold saline via Foley — limited heat exchange surface</span></div>
+<div class="hrow"><span class="hrowk">Peritoneal lavage</span><span class="hrowv">Refractory cases, ICU setting only</span></div>
+<div class="hrow"><span class="hrowk">CRRT / HD</span><span class="hrowv">Tertiary center — also addresses rhabdo/AKI</span></div>
+<div class="ha ha-orange">Escalation options when surface cooling is insufficient. Don't reach for these first.</div></div></div>
+
+<div class="hcard" id="hcool4"><div class="hchdr" onclick="tHC('hcool4')"><div class="hctr"><span class="hct" style="color:#ef5350">Avoid These</span><span class="hbadge hb-crit">Common Mistakes</span></div><span class="hchev">▼</span></div>
+<div class="hcbody">
+<div class="hpit"><span class="hpii">❌</span><div class="hpit-t"><strong>Antipyretics (paracetamol, NSAIDs)</strong> — useless in heat stroke. Hypothalamic set point is NOT raised. This is not a fever.</div></div>
+<div class="hpit"><span class="hpii">❌</span><div class="hpit-t"><strong>Ice-cold IV fluids</strong> — can cause shivering which GENERATES heat. Room-temp NS is adequate.</div></div>
+<div class="hpit"><span class="hpii">❌</span><div class="hpit-t"><strong>Blankets during cooling</strong> — in panic mode people grab things. No blankets.</div></div>
+<div class="hpit"><span class="hpii">❌</span><div class="hpit-t"><strong>Delaying cooling to complete workup</strong> — cool first, workup second. Every minute at &gt;40°C increases organ damage exponentially.</div></div>
+</div></div>
+
+<div class="hsec">Adjunctive Management</div>
+<div class="hcard" id="hcool5"><div class="hchdr" onclick="tHC('hcool5')"><div class="hctr"><span class="hct">Concurrent Interventions</span></div><span class="hchev">▼</span></div>
+<div class="hcbody">
+<div class="hlbl">Airway</div><p style="font-size:12px">GCS ≤8 or rapidly deteriorating → early RSI. <strong>Succinylcholine caution</strong> if rhabdo suspected (hyperkalemia risk) → use rocuronium 1.2 mg/kg instead.</p>
+<div class="hlbl">Fluids</div><p style="font-size:12px">IV NS 0.9% — 1–2L initial, then guided by response. Target UO 0.5–1 mL/kg/h (1–3 if rhabdo). Avoid glucose-only solutions.</p>
+<div class="hlbl">Seizure</div><p style="font-size:12px">Benzodiazepines first line (diazepam 5–10mg IV or midazolam 0.1mg/kg). Temperature correction is definitive treatment.</p>
+<div class="hlbl">Shivering During Cooling</div><p style="font-size:12px">Low-dose benzodiazepine or magnesium sulfate 1–2g IV slow. Do NOT stop cooling because of shivering.</p>
+<div class="hlbl">Rhabdomyolysis Protocol</div><div class="hflow">
+<div class="hfs"><div class="hfn">1</div><div class="hft">Aggressive IV NS: target UO 200–300 mL/h until myoglobinuria clears</div></div><div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">2</div><div class="hft">Sodium bicarbonate (controversial): if severe acidosis or CK &gt;5000 — alkalinize urine to prevent cast formation</div></div><div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">3</div><div class="hft">Foley catheter mandatory — monitor urine color and output continuously</div></div>
+</div>
+<div class="hlbl">DIC</div><p style="font-size:12px">Cooling is definitive. FFP/platelet only if active bleeding or pre-procedural. Don't chase numbers without clinical bleeding.</p>
+</div></div>
+
+<div class="hsec">Overshoot Prevention</div>
+<div class="hcard open" id="hcool6"><div class="hchdr" onclick="tHC('hcool6')"><div class="hctr"><span class="hct">Iatrogenic Hypothermia — Real Risk</span><span class="hbadge hb-crit">Avoid</span></div><span class="hchev">▼</span></div>
+<div class="hcbody"><div class="ha ha-red"><strong>Hypothermia worsens outcomes in heat stroke.</strong> Coagulopathy worsens below 35°C. Cardiac arrhythmias at &lt;32°C.</div>
+<div class="hlbl">How It Happens</div><div class="hpl"><span class="hp red">Continuing cooling past 39°C endpoint</span><span class="hp red">Ice packs left on too long</span><span class="hp red">Not using rectal temp (relying on axillary)</span><span class="hp red">Fan + wet skin left running after temp normalized</span></div>
+<div class="hlbl">What To Do</div><div class="hflow">
+<div class="hfs"><div class="hfn">1</div><div class="hft">Remove all cooling adjuncts at rectal temp 39°C</div></div><div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">2</div><div class="hft">Cover with light sheet (not blanket)</div></div><div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">3</div><div class="hft">Continue rectal temp q15–30min for rebound</div></div><div class="hfa">↓</div>
+<div class="hfs"><div class="hfn">4</div><div class="hft">Resume cooling if temp rebounds &gt;39.5°C</div></div>
+</div></div></div>
+
+<div class="hsec">Disposition</div>
+<table class="htbl"><tr><th>Diagnosis</th><th>Disposition</th><th>Criteria for Upgrade</th></tr>
+<tr><td>Heat cramps</td><td><span class="hbadge hb-green">Discharge</span> with PO fluids</td><td>Recurrent, electrolyte abnormality</td></tr>
+<tr><td>Heat syncope</td><td><span class="hbadge hb-green">Discharge</span> if clear etiology</td><td>Cardiac cause suspected, EKG abnormal</td></tr>
+<tr><td>Heat exhaustion</td><td><span class="hbadge hb-info">Obs 4–6h</span> then reassess</td><td>Any AMS, persistent vitals abnormality</td></tr>
+<tr><td>Classic heat stroke</td><td><span class="hbadge hb-crit">ICU</span></td><td>—</td></tr>
+<tr><td>Exertional heat stroke</td><td><span class="hbadge hb-crit">ICU</span></td><td>—</td></tr></table>
+</div><!-- end hcooling -->
+
+<!-- HEAT MONITORING -->
+<div class="hpanel" id="htab-hmonitor">
+<div class="hsec">Post-Cooling Monitoring Protocol</div>
+<div class="tbox"><div class="ttemp">39°C</div><div class="tdesc"><strong>Stop cooling endpoint.</strong> Expect temp to drop another 0.5–1°C post-intervention via residual effect. Monitor continuously.</div></div>
+<div class="hmg">
+<div class="hmi"><div class="hml">Temperature</div><div class="hmv">Rectal q15min during active cooling → q30min for 2h post-cooling → q1h until stable</div></div>
+<div class="hmi"><div class="hml">Neuro Status</div><div class="hmv">GCS q30min. Mental status should improve with temperature. Persistent AMS post-cooling → image the brain</div></div>
+<div class="hmi"><div class="hml">Urine Output</div><div class="hmv">Foley mandatory in heat stroke. Target 0.5–1 mL/kg/h (1–3 if rhabdo). Watch color — tea-colored = myoglobin</div></div>
+<div class="hmi"><div class="hml">Fluid Balance</div><div class="hmv">Strict I&amp;O. Can swing from dehydrated to overloaded quickly — especially elderly</div></div>
+<div class="hmi"><div class="hml">Serial Labs</div><div class="hmv">CK at 0h, 6h, 12h. LFTs at 0h, 24h, 72h. Creatinine q6–8h. Coags q4–6h if DIC suspected</div></div>
+<div class="hmi"><div class="hml">ECG</div><div class="hmv">12-lead on arrival. Continuous monitoring. Watch QTc prolongation, hypokalemia changes, new ischemia</div></div>
+</div>
+
+<div class="hsec">Complications Timeline</div>
+<div class="hcard open" id="hmon1"><div class="hchdr" onclick="tHC('hmon1')"><div class="hctr"><span class="hct">Expected Complication Windows</span></div><span class="hchev">▼</span></div>
+<div class="hcbody"><table class="htbl"><tr><th>Timeframe</th><th>Complication</th><th>Monitor For</th></tr>
+<tr><td>0–6h</td><td>Rhabdomyolysis, AKI, DIC, seizure, respiratory failure</td><td>CK, creatinine, coags, UO, SpO2</td></tr>
+<tr><td>6–24h</td><td>AKI progression, electrolyte derangement, CK peak</td><td>RFT, electrolytes, repeat CK</td></tr>
+<tr><td>24–72h</td><td>Hepatic injury (LFTs peak now), ARDS</td><td>LFTs, CXR, oxygenation</td></tr>
+<tr><td>&gt;72h</td><td>Persistent neurological deficit, hepatic failure</td><td>Neuro exam, LFTs, coags</td></tr></table>
+<div class="ha ha-orange" style="margin-top:8px"><strong>Don't discharge early.</strong> CK peaks 12–24h, LFTs 24–72h. A patient who looks better after cooling can still develop AKI and hepatic failure the next day. Admit them.</div>
+</div></div>
+</div><!-- end hmonitor -->
+
+<!-- HEAT PITFALLS & PEARLS -->
+<div class="hpanel" id="htab-hpitfalls">
+<div class="hsec">⚠️ Pitfalls</div>
+<div class="hcard open" id="hpit1"><div class="hchdr" onclick="tHC('hpit1')"><div class="hctr"><span class="hct">Diagnostic &amp; Management Traps</span></div><span class="hchev">▼</span></div>
+<div class="hcbody">
+<div class="hpit"><span class="hpii">⚠️</span><div class="hpit-t"><strong>Trusting axillary or oral temp.</strong> 38.8°C axillary may be 40.8°C rectal. Heat stroke is a rectal temp diagnosis. Always go rectal if you're suspicious.</div></div>
+<div class="hpit"><span class="hpii">⚠️</span><div class="hpit-t"><strong>Calling heat exhaustion without ruling out heat stroke.</strong> Is this mild irritability, or genuine encephalopathy? The CNS distinction changes everything.</div></div>
+<div class="hpit"><span class="hpii">⚠️</span><div class="hpit-t"><strong>Waiting for dry skin to diagnose heat stroke.</strong> Exertional heat stroke patients are often soaking wet. Wet skin does NOT rule out heat stroke.</div></div>
+<div class="hpit"><span class="hpii">⚠️</span><div class="hpit-t"><strong>Giving paracetamol.</strong> Not just ineffective — it takes 5 minutes and gives false comfort to the team. That's 5 minutes not cooling. Treat the mechanism.</div></div>
+<div class="hpit"><span class="hpii">⚠️</span><div class="hpit-t"><strong>Missing the delayed organ damage.</strong> "Labs were fine in the ER." CK peaks 12–24h. LFTs 24–72h. A patient who looks better after cooling can still deteriorate the next day.</div></div>
+<div class="hpit"><span class="hpii">⚠️</span><div class="hpit-t"><strong>Over-aggressive fluids in elderly classic heat stroke.</strong> Flash pulmonary edema from 3L rapid bolus is a real risk. Titrate carefully.</div></div>
+<div class="hpit"><span class="hpii">⚠️</span><div class="hpit-t"><strong>Succinylcholine in exertional heat stroke with rhabdo.</strong> Hyperkalemia from muscle breakdown + sux K⁺ release = VF on the intubation table. Use rocuronium.</div></div>
+<div class="hpit"><span class="hpii">⚠️</span><div class="hpit-t"><strong>Not considering underlying infection triggering the event.</strong> Heat stroke and sepsis can coexist. If cooling doesn't resolve the picture → reconsider infectious etiology.</div></div>
+</div></div>
+
+<div class="hsec">💎 Pearls</div>
+<div class="hcard" id="hpit2"><div class="hchdr" onclick="tHC('hpit2')"><div class="hctr"><span class="hct">Clinical Pearls</span></div><span class="hchev">▼</span></div>
+<div class="hcbody">
+<div class="hpit"><span class="hpii">💎</span><div class="hpit-t"><strong>Cool first, ask questions later.</strong> In suspected heat stroke, strip and start cooling while drawing bloods and taking history simultaneously.</div></div>
+<div class="hpit"><span class="hpii">💎</span><div class="hpit-t"><strong>The 30-minute rule.</strong> Survival and neurological outcome in exertional heat stroke correlates strongly with time to core temp &lt;39°C. Target &lt;30 min from presentation.</div></div>
+<div class="hpit"><span class="hpii">💎</span><div class="hpit-t"><strong>Mental status should track with temperature.</strong> GCS improves as you cool → heat stroke confirmed. GCS doesn't improve despite temp normalization → something else (structural, toxic, metabolic). Image and broaden.</div></div>
+<div class="hpit"><span class="hpii">💎</span><div class="hpit-t"><strong>Humidity matters as much as temperature.</strong> Sweat only cools you if it can evaporate. In high-humidity conditions (panas + lembab), evaporative cooling fails and risk escalates faster — the Indonesian summer risk profile.</div></div>
+<div class="hpit"><span class="hpii">💎</span><div class="hpit-t"><strong>Lukewarm water, not ice water, for evaporative cooling.</strong> Ice-cold spray causes cutaneous vasoconstriction — traps heat centrally. Tepid water evaporates better and maintains peripheral vasodilation.</div></div>
+<div class="hpit"><span class="hpii">💎</span><div class="hpit-t"><strong>Heat acclimatization is protective.</strong> High-risk: new outdoor workers in their first week, athletes at start of season, hajj pilgrims. Know your incoming admissions before they acclimate.</div></div>
+<div class="hpit"><span class="hpii">💎</span><div class="hpit-t"><strong>Prior heat stroke predisposes to future ones.</strong> Thermoregulatory capacity may be impaired long-term. Counsel survivors — this is not a one-time event.</div></div>
+</div></div>
+
+<div class="hsec">Risk Factor Summary</div>
+<div class="hcard" id="hpit3"><div class="hchdr" onclick="tHC('hpit3')"><div class="hctr"><span class="hct">High-Risk Groups</span></div><span class="hchev">▼</span></div>
+<div class="hcbody"><table class="htbl"><tr><th>Category</th><th>Risk Factors</th></tr>
+<tr><td>Patient factors</td><td>Age &gt;65, obesity, DM, CVD, CKD, hyperthyroidism, prior heat illness, low fitness, anhidrosis</td></tr>
+<tr><td>Medications</td><td>Diuretics, anticholinergics, beta-blockers, antipsychotics (NMS risk), stimulants, lithium</td></tr>
+<tr><td>Environment</td><td>High ambient temp + humidity, poor ventilation, no AC, prolonged outdoor work, confined spaces</td></tr>
+<tr><td>Behavioral</td><td>Inadequate fluid intake, alcohol, impermeable clothing, overexertion, not acclimatized</td></tr>
+<tr><td>Indonesia-specific</td><td>Outdoor construction labor, penjual keliling, haji/umrah, athletes early season, elderly in non-AC homes</td></tr>
+</table></div></div>
+</div><!-- end hpitfalls -->
+
+</div><!-- hcontent -->
+</div><!-- module-heat -->
+
+<script>
+function switchModule(n){
+  document.querySelectorAll('.module').forEach(m=>m.classList.remove('active'));
+  document.getElementById('module-'+n).classList.add('active');
+  document.querySelectorAll('.module-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('mbtn-'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+const FTABS=['fddx','feval','fworkup','fmgmt','fmonitor','fpearls'];
+function switchFTab(id){
+  FTABS.forEach(t=>document.getElementById('ftab-'+t).classList.toggle('active',t===id));
+  const tabs=document.getElementById('fTabs').querySelectorAll('.ftab');
+  const idx=FTABS.indexOf(id);
+  tabs.forEach((el,i)=>el.classList.toggle('active',i===idx));
+  window.scrollTo(0,0);
+}
+function tFC(id){document.getElementById(id).classList.toggle('open');}
+const HTABS=['hspectrum','hworkup','hcooling','hmonitor','hpitfalls'];
+function switchHTab(id){
+  HTABS.forEach(t=>document.getElementById('htab-'+t).classList.toggle('active',t===id));
+  const tabs=document.getElementById('hTabs').querySelectorAll('.htab');
+  const idx=HTABS.indexOf(id);
+  tabs.forEach((el,i)=>el.classList.toggle('active',i===idx));
+  window.scrollTo(0,0);
+}
+function tHC(id){document.getElementById(id).classList.toggle('open');}
+</script>
+</body>
+</html>
